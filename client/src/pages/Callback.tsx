@@ -1,16 +1,18 @@
 import { useAuth } from "@/_core/hooks/useAuth";
 import { trpc } from "@/lib/trpc";
 import { Loader2 } from "lucide-react";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { useLocation } from "wouter";
 
 export default function Callback() {
-  const [location] = useLocation();
-  const [, setLocation] = useLocation();
+  const [location, setLocation] = useLocation();
   const { isAuthenticated, loading: authLoading } = useAuth();
   const exchangeToken = trpc.bouncie.exchangeToken.useMutation();
+  const hasProcessed = useRef(false);
 
   useEffect(() => {
+    // Prevent multiple executions
+    if (hasProcessed.current) return;
     if (authLoading) return;
     
     if (!isAuthenticated) {
@@ -28,6 +30,9 @@ export default function Callback() {
       return;
     }
 
+    // Mark as processed to prevent re-execution
+    hasProcessed.current = true;
+
     // Exchange the code for an access token
     exchangeToken.mutate(
       { code },
@@ -41,7 +46,7 @@ export default function Callback() {
         },
       }
     );
-  }, [location, isAuthenticated, authLoading]);
+  }, [location, isAuthenticated, authLoading, exchangeToken, setLocation]);
 
   return (
     <div className="min-h-screen flex items-center justify-center">
