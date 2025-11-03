@@ -25,4 +25,20 @@ export const users = mysqlTable("users", {
 export type User = typeof users.$inferSelect;
 export type InsertUser = typeof users.$inferInsert;
 
-// TODO: Add your tables here
+/**
+ * Bouncie OAuth tokens table
+ * Stores access tokens for Bouncie API access per user
+ */
+export const bouncieTokens = mysqlTable("bouncieTokens", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId").notNull(),
+  accessToken: text("accessToken").notNull(),
+  tokenType: varchar("tokenType", { length: 32 }).default("Bearer"),
+  expiresIn: int("expiresIn"),
+  authorizationCode: text("authorizationCode"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type BouncieToken = typeof bouncieTokens.$inferSelect;
+export type InsertBouncieToken = typeof bouncieTokens.$inferInsert;
