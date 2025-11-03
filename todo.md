@@ -40,3 +40,9 @@
 - [x] Fix Traefik routing to allow bouncie.drivemanagement.com
 - [x] Configure K8s ingress with cert-manager for SSL
 - [ ] Verify SSL certificate is issued by cert-manager
+
+## K8s Cleanup
+
+- [ ] Check running pods and services
+- [ ] Scale down unnecessary deployments
+- [ ] Verify only Traefik and bouncie ingress are active
